@@ -1,0 +1,35 @@
+data:
+  train_images: E:/train2017/train2017
+  val_images: E:/val2017/val2017
+  train_annotations: E:/annotations_trainval2017/annotations/instances_train2017.json
+  val_annotations: E:/annotations_trainval2017/annotations/instances_val2017.json
+  classes: [person] # e.g. [person, dog, cat]; all become ONE foreground class
+  input_size: [512, 512] # height, width; multiples of 16
+  horizontal_flip: 0.5
+model:
+  base_channels: 32
+training:
+  device: cuda # use cpu explicitly if needed
+  batch_size: 4
+  num_workers: 2 # Windows: workers copy COCO metadata; lower to 0 if necessary
+  epochs: 30 # total completed epochs, also when resuming
+  lr: 0.0003
+  weight_decay: 0.0001
+  amp: true
+  seed: 42
+  bce_weight: 1.0
+  dice_weight: 1.0
+  gradient_clip: 1.0
+  scheduler_patience: 3
+  scheduler_factor: 0.5
+  threshold: 0.5
+  deterministic: false
+  cpu_threads: 4
+  max_train_batches: null # debug only: null = full dataset
+  max_val_batches: null
+output:
+  root: ../outputs # relative paths resolve against THIS YAML, not shell cwd
+  save_every: 5 # additional periodic tag; unique last checkpoint every epoch
+  save_loss_plot: true # PNG with train/val loss after every epoch
+  preview_every: 1 # save train/val collages every N epochs; 0 disables
+  preview_samples: 4 # fixed examples per split, including a negative if available
